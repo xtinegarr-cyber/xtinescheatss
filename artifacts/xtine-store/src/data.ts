@@ -156,6 +156,36 @@ export const defaultProducts: Product[] = [
     listed: true,
     features: [],
   },
+  {
+    id: 'rob-run',
+    name: 'Rob Run',
+    game: 'Rob Run',
+    category: 'Services',
+    durations: [
+      { label: '7 Days', days: 7, price: 12.99 },
+      { label: '30 Days', days: 30, price: 29.99 },
+      { label: 'Lifetime', days: 36500, price: 99.99 },
+    ],
+    purchaseType: 'mixed',
+    unitOptions: [
+      {
+        id: 'lifetime-spoofer',
+        name: 'Lifetime Spoofer',
+        unitLabel: 'spoofer',
+        price: 22.99,
+        minimumSubtotal: 0,
+        description: 'Lifetime HWID spoofer for Rob Run.',
+      },
+    ],
+    note: '',
+    tag: 'New',
+    image: '/rob-run.png',
+    description: 'Premium cheat software for Rob Run.',
+    eta: 'Instant delivery',
+    type: 'Cheat',
+    listed: true,
+    features: [],
+  },
 ];
 
 export function loadProducts(): Product[] {
