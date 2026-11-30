@@ -180,7 +180,7 @@ export const defaultProducts: Product[] = [
     note: '',
     tag: 'New',
     image: '/rob-run.png',
-    description: 'Premium cheat software for Rob Run.',
+    description: 'Rob Run cheats and Lifetime Spoofer. Affordable 7-day, 30-day, and Lifetime options with instant delivery.',
     eta: 'Instant delivery',
     type: 'Cheat',
     listed: true,
