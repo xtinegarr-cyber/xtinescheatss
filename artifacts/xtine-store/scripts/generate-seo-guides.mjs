@@ -6,11 +6,15 @@ const root = process.cwd();
 const guides = JSON.parse(await readFile(join(root, 'src/guides.json'), 'utf8'));
 const guideDirectory = join(root, 'public/guides');
 
+// Pull product slugs from data.ts so the sitemap stays in sync without hardcoding
+const dataSource = await readFile(join(root, 'src/data.ts'), 'utf8');
+const productIds = [...dataSource.matchAll(/id:\s*'([^']+)'/g)].map((m) => m[1]);
+
 const escapeHtml = (value) => String(value)
-  .replaceAll('&', '&amp;')
-  .replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;')
-  .replaceAll('"', '&quot;')
+  .replaceAll('&', '&')
+  .replaceAll('<', '<')
+  .replaceAll('>', '>')
+  .replaceAll('"', '"')
   .replaceAll("'", '&#039;');
 
 function documentShell({ title, description, canonical, body, schema }) {
@@ -77,12 +81,12 @@ for (const guide of guides) {
 
 await writeFile(join(guideDirectory, 'index.html'), documentShell({
   title: 'Gaming Guides, Cheats & Scripts | XtineCheats',
-  description: 'Browse XtineCheats guides for DonutSMP money-making methods, Arc Raiders, Rainbow Six Siege, Rust, and HWID Spoofer product resources.',
+  description: 'Browse XtineCheats guides for DonutSMP money-making methods, Arc Raiders, Rainbow Six Siege, Rust, Rob Run, and HWID Spoofer product resources.',
   canonical: `${siteUrl}/guides/`,
   body: indexBody(),
   schema: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'XtineCheats Gaming Guides', url: `${siteUrl}/guides/` },
 }));
 
-const staticPaths = ['/', '/arc-raiders', '/hwid-spoofer', '/rainbow-six-siege', '/rust', '/donutsmp', '/guides/', ...guides.map((guide) => `/guides/${guide.slug}/`)];
+const staticPaths = ['/', ...productIds.map((id) => `/${id}`), '/guides/', ...guides.map((guide) => `/guides/${guide.slug}/`)];
 const urls = staticPaths.map((path) => `  <url>\n    <loc>${siteUrl}${path}</loc>\n  </url>`).join('\n');
 await writeFile(join(root, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
