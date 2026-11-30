@@ -76,6 +76,17 @@ const checkoutCatalog: Record<string, CatalogProduct> = {
       { name: 'Elytra', unitLabel: 'elytra', unitPriceInThousandths: 24_580, minimumSubtotalCents: 400 },
     ],
   },
+  'rob-run': {
+    name: 'Rob Run',
+    durations: [
+      { label: '7 Days', priceCents: 1299 },
+      { label: '30 Days', priceCents: 2999 },
+      { label: 'Lifetime', priceCents: 9999 },
+    ],
+    options: [
+      { name: 'Lifetime Spoofer', unitLabel: 'spoofer', unitPriceInThousandths: 22_990, minimumSubtotalCents: 0 },
+    ],
+  },
 };
 
 // ── POST /api/checkout/create-session ────────────────────────────────────────
